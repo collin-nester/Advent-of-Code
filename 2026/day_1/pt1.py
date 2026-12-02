@@ -11,7 +11,7 @@ def find_and_remove_max(depth, counts):
 
     print(maximum_index)
 
-    if depth == 10:
+    if depth == 3:
         return maximum_index
     else:
         return find_and_remove_max(depth + 1, counts) * maximum_index
@@ -25,15 +25,15 @@ for i, j in enumerate(input):
 
     
 counts = []
-for i in input:
-    if len(counts) <= i:
-        additional_length = list(range(i - len(counts)))
-        for i in range(i - len(counts)):
+for id in input:
+    if len(counts) <= id:
+        additional_length = list(range(id - len(counts) + 1))
+        for i in range(id - len(counts) + 1):
             additional_length[i] = 0
         counts = counts + additional_length
-        counts.insert(i, 1)
+        counts.insert(id, 1)
     else:
-        counts[i] += 1
+        counts[id] += 1
 
 print(counts)
 
